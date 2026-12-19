@@ -37,7 +37,6 @@
   <section class="hero">
     <div class="hero-circle" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="eyebrow">PORTFOLIO</p>
       <h1>ポートフォリオ</h1>
       <p class="hero-name">藤井 慎太朗 <span lang="en">Fujii Shintaro</span></p>
       <div class="hero-meta">
@@ -50,12 +49,11 @@
   <!-- ========== 目次 ========== -->
   <section class="toc" aria-labelledby="toc-title">
     <div class="wrap">
-      <p class="eyebrow">CONTENTS</p>
       <h2 id="toc-title">目次</h2>
       <ol class="toc-list">
         <li><a href="#profile"><span class="num">01</span><span class="toc-name">自己紹介</span><span class="toc-desc">プロフィールと来歴</span></a></li>
         <li><a href="#main-work"><span class="num">02</span><span class="toc-name">就職作品紹介</span><span class="toc-desc">概要・技術的なこだわり・課題と解決</span></a></li>
-        <li><a href="#past-works"><span class="num">03</span><span class="toc-name">過去作紹介</span><span class="toc-desc">これまでに制作した作品</span></a></li>
+        <li><a href="#past-works"><span class="num">03</span><span class="toc-name">過去作紹介</span><span class="toc-desc">概要・担当箇所・学んだこと</span></a></li>
       </ol>
     </div>
   </section>
@@ -63,7 +61,6 @@
   <!-- ========== 01 自己紹介 ========== -->
   <section id="profile" class="section">
     <div class="wrap">
-      <p class="eyebrow">01 PROFILE</p>
       <h2>自己紹介</h2>
       <div class="cols">
         <div>
@@ -98,7 +95,6 @@
     <div class="banner">
       <div class="wrap banner-inner">
         <div>
-          <p class="eyebrow">02 MAIN WORK</p>
           <h2>就職作品紹介</h2>
           <p class="banner-title">ラビリサバイバル!!!</p>
         </div>
@@ -108,7 +104,6 @@
 
     <div class="section dark">
       <div class="wrap">
-        <p class="eyebrow">OVERVIEW</p>
         <h3 class="h-large">ラビリサバイバル!!!</h3>
         <div class="cols cols-media">
           <figure class="shot">
@@ -125,33 +120,28 @@
           </dl>
         </div>
 
-        <p class="eyebrow gap-top">TECHNOLOGY</p>
         <h3 class="h-large">技術的なこだわり</h3>
-        <div class="cards">
+        <div class="cards two">
           <article class="card">
-            <h4><span class="num">01</span>描画</h4>
+            <h4><span class="num">01</span>キャラクターのルック</h4>
             <p class="k">実装した技術</p>
-            <p>[例：トゥーンシェーダー、輪郭線、ポストエフェクト]</p>
+            <p>[例：トゥーンシェーディング、輪郭線、リムライト、顔の影の調整]</p>
             <p class="k">工夫した点</p>
-            <p>[工夫した点と、見た目がどう良くなったか]</p>
+            <p>[目指したルックと、そのために工夫した点]</p>
+            <p class="k">結果</p>
+            <p>[見た目がどう良くなったか。比較画像があると伝わりやすい]</p>
           </article>
           <article class="card">
-            <h4><span class="num">02</span>アニメーション</h4>
+            <h4><span class="num">02</span>グラフィックスの最適化</h4>
             <p class="k">実装した技術</p>
-            <p>[例：モーションブレンド、IK、揺れもの]</p>
+            <p>[例：カリング、インスタンシング、描画コールの削減、LOD]</p>
             <p class="k">工夫した点</p>
-            <p>[工夫した点と、動きがどう良くなったか]</p>
-          </article>
-          <article class="card">
-            <h4><span class="num">03</span>物理</h4>
-            <p class="k">実装した技術</p>
-            <p>[例：衝突判定、布・髪のシミュレーション]</p>
-            <p class="k">工夫した点</p>
-            <p>[工夫した点と、挙動がどう良くなったか]</p>
+            <p>[どこが重いかをどう調べ、何を選んで対処したか]</p>
+            <p class="k">結果</p>
+            <p>[処理時間やフレームレートがどう変わったか。数値で書くと伝わりやすい]</p>
           </article>
         </div>
 
-        <p class="eyebrow gap-top">PROBLEM SOLVING</p>
         <h3 class="h-large">課題と解決</h3>
         <div class="cols cols-media reverse">
           <ol class="steps">
@@ -171,47 +161,39 @@
   <!-- ========== 03 過去作紹介 ========== -->
   <section id="past-works" class="section">
     <div class="wrap">
-      <p class="eyebrow">03 PAST WORKS</p>
       <h2>過去作紹介</h2>
-      <div class="cards">
-        <article class="work">
-          <figure class="shot light">
-            <span class="shot-hint">images/past-1.jpg</span>
-            <img src="images/past-1.jpg" alt="過去作1の画面" onerror="this.remove()">
-          </figure>
-          <div class="work-body">
-            <h3>[作品名 1]</h3>
-            <p class="meta">[制作時期]・[人数]・[使用技術]</p>
-            <p>[作品の概要と担当した箇所]</p>
-            <p class="k">この作品で学んだこと</p>
-            <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
-          </div>
+      <h3 class="h-large">[作品名]</h3>
+      <div class="cols cols-media">
+        <figure class="shot light">
+          <span class="shot-hint">images/past-work.jpg を置くと、ここに表示されます</span>
+          <img src="images/past-work.jpg" alt="過去作のゲーム画面" onerror="this.remove()">
+        </figure>
+        <dl class="spec">
+          <div><dt>ジャンル</dt><dd>[ジャンル]</dd></div>
+          <div><dt>制作時期</dt><dd>[制作時期と期間]</dd></div>
+          <div><dt>制作人数</dt><dd>[人数]</dd></div>
+          <div><dt>担当</dt><dd>[担当した箇所]</dd></div>
+          <div><dt>開発環境</dt><dd>[言語・エンジン・ライブラリ]</dd></div>
+          <div><dt>動画・URL</dt><dd>[動画・リポジトリのURL]</dd></div>
+        </dl>
+      </div>
+
+      <div class="notes">
+        <article class="note">
+          <h4>作品の概要</h4>
+          <p>[どんなゲームか。遊びの内容と、制作の目的やきっかけ]</p>
         </article>
-        <article class="work">
-          <figure class="shot light">
-            <span class="shot-hint">images/past-2.jpg</span>
-            <img src="images/past-2.jpg" alt="過去作2の画面" onerror="this.remove()">
-          </figure>
-          <div class="work-body">
-            <h3>[作品名 2]</h3>
-            <p class="meta">[制作時期]・[人数]・[使用技術]</p>
-            <p>[作品の概要と担当した箇所]</p>
-            <p class="k">この作品で学んだこと</p>
-            <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
-          </div>
+        <article class="note">
+          <h4>担当した箇所</h4>
+          <p>[自分が実装した機能や仕組み。チーム制作の場合は役割分担も]</p>
         </article>
-        <article class="work">
-          <figure class="shot light">
-            <span class="shot-hint">images/past-3.jpg</span>
-            <img src="images/past-3.jpg" alt="過去作3の画面" onerror="this.remove()">
-          </figure>
-          <div class="work-body">
-            <h3>[作品名 3]</h3>
-            <p class="meta">[制作時期]・[人数]・[使用技術]</p>
-            <p>[作品の概要と担当した箇所]</p>
-            <p class="k">この作品で学んだこと</p>
-            <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
-          </div>
+        <article class="note">
+          <h4>工夫した点</h4>
+          <p>[技術的に工夫した点や、苦労して解決したこと]</p>
+        </article>
+        <article class="note">
+          <h4>この作品で学んだこと</h4>
+          <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
         </article>
       </div>
     </div>
