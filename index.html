@@ -112,9 +112,10 @@
       <div class="wrap">
         <h3 class="h-large">ラビリサバイバル!!!</h3>
         <div class="cols cols-media">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/dzh4eYSOGQU" title="ラビリサバイバル!!! の作品紹介動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
+          <a class="video" href="https://www.youtube.com/watch?v=dzh4eYSOGQU" data-video="dzh4eYSOGQU" target="_blank" rel="noopener">
+            <img src="images/video-main.jpg" alt="ラビリサバイバル!!! の作品紹介動画を再生">
+            <span class="play" aria-hidden="true"></span>
+          </a>
           <dl class="spec">
             <div><dt>ジャンル</dt><dd>3Dサバイバルアクション</dd></div>
             <div><dt>制作期間</dt><dd>7ヶ月（2026年5月〜）</dd></div>
@@ -236,15 +237,16 @@
       <article class="work">
         <h3 class="h-large"><span class="num">01</span>Soul of Wisteria2</h3>
         <div class="cols cols-media">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/Wwp0g2RJeKY" title="Soul of Wisteria2 の作品紹介動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
+          <a class="video" href="https://www.youtube.com/watch?v=Wwp0g2RJeKY" data-video="Wwp0g2RJeKY" target="_blank" rel="noopener">
+            <img src="images/video-sow2.jpg" alt="Soul of Wisteria2 の作品紹介動画を再生">
+            <span class="play" aria-hidden="true"></span>
+          </a>
           <dl class="spec">
-            <div><dt>ジャンル</dt><dd>[ジャンル]</dd></div>
-            <div><dt>制作時期</dt><dd>[制作時期と期間]</dd></div>
-            <div><dt>制作人数</dt><dd>[人数]</dd></div>
-            <div><dt>担当</dt><dd>[担当した箇所]</dd></div>
-            <div><dt>開発環境</dt><dd>[言語・エンジン・ライブラリ]</dd></div>
+            <div><dt>ジャンル</dt><dd>2D対戦アクションゲーム</dd></div>
+            <div><dt>制作時期</dt><dd>11か月（2024年12月〜）</dd></div>
+            <div><dt>制作人数</dt><dd>19人（プログラマ2人・キャラデザイナー11人・アニメーター1人・サウンド5人）</dd></div>
+            <div><dt>担当</dt><dd>インゲーム全般（ゲームフロー、戦闘シーン、物理、敵AI）</dd></div>
+            <div><dt>開発環境</dt><dd>C# / Unity / ML-Agents</dd></div>
             <div><dt>動画</dt><dd><a href="https://www.youtube.com/watch?v=Wwp0g2RJeKY" target="_blank" rel="noopener">YouTube で見る</a></dd></div>
           </dl>
         </div>
@@ -272,9 +274,10 @@
       <article class="work">
         <h3 class="h-large"><span class="num">02</span>[作品名]<span class="tag">学習用</span></h3>
         <div class="cols cols-media">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/8oFL0k10zmY" title="学習用作品の紹介動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
+          <a class="video" href="https://www.youtube.com/watch?v=8oFL0k10zmY" data-video="8oFL0k10zmY" target="_blank" rel="noopener">
+            <img src="images/video-study.jpg" alt="学習用作品の紹介動画を再生">
+            <span class="play" aria-hidden="true"></span>
+          </a>
           <dl class="spec">
             <div><dt>内容</dt><dd>戦闘機の飛行挙動 / 海面シェーダー / 自作当たり判定のデバッグツール</dd></div>
             <div><dt>制作時期</dt><dd>[制作時期と期間]</dd></div>
@@ -313,6 +316,27 @@
     <a href="#top">ページの先頭へ</a>
   </div>
 </footer>
+
+<!-- 動画：サムネイルを押すと、その場で YouTube の動画に切り替わる -->
+<script>
+document.querySelectorAll('a.video[data-video]').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    // ファイルを直接開いているときは、その場で再生できないので YouTube を開く
+    if (location.protocol === 'file:') return;
+    event.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.video + '?autoplay=1';
+    frame.title = link.querySelector('img').alt.replace('を再生', '');
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    var box = document.createElement('div');
+    box.className = 'video';
+    box.appendChild(frame);
+    link.replaceWith(box);
+  });
+});
+</script>
 
 </body>
 </html>

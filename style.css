@@ -271,9 +271,33 @@ section[id], main[id] { scroll-margin-top: 56px; }
   background: linear-gradient(rgba(18, 22, 31, 0), rgba(18, 22, 31, 0.85));
 }
 
-/* 動画（YouTube の埋め込み） */
-.video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000000; }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* 動画：サムネイルと再生ボタンを表示し、押すと YouTube の動画に切り替わる */
+.video { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000000; }
+.video iframe, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video img { object-fit: cover; transition: transform 0.3s ease; }
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+.play::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 23px;
+  border-style: solid;
+  border-width: 15px 0 15px 24px;
+  border-color: transparent transparent transparent var(--ink);
+}
+a.video:hover img, a.video:focus-visible img { transform: scale(1.03); }
+a.video:hover .play, a.video:focus-visible .play { transform: scale(1.1); }
 
 /* ゲーム画面の一覧：1枚目だけ大きく見せ、下の段に4枚並べる */
 .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
@@ -368,6 +392,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pic img { transition: none; }
-  .pic:hover img, .pic:focus-visible img { transform: none; }
+  .pic img, .video img, .play { transition: none; }
+  .pic:hover img, .pic:focus-visible img, a.video:hover img, a.video:focus-visible img, a.video:hover .play, a.video:focus-visible .play { transform: none; }
 }
