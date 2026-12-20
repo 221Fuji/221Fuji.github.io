@@ -18,8 +18,9 @@
 <!--
   編集のしかた
   ・[ ] で囲まれた文章は仮置きです。実際の内容に書き換えてください。
-  ・画像は images フォルダに、枠に書いてあるファイル名で保存すると表示されます。
-    （例：images/main-work.jpg）拡張子を変える場合は、下の <img src="..."> も合わせて変えてください。
+  ・画像は images フォルダに入っています。差し替えるときは、同じファイル名で上書き保存してください。
+  ・点線の枠は、まだ画像がない場所です。枠に書いてあるファイル名で images フォルダに保存すると表示されます。
+    （例：images/before-after.jpg）拡張子を変える場合は、下の <img src="..."> も合わせて変えてください。
 -->
 
 <header class="site-header">
@@ -35,10 +36,16 @@
 
   <!-- ========== タイトル ========== -->
   <section class="hero">
-    <div class="hero-circle" aria-hidden="true"></div>
     <div class="wrap">
-      <h1>ポートフォリオ</h1>
-      <p class="hero-name">藤井 慎太朗 <span lang="en">Fujii Shintaro</span></p>
+      <div class="hero-inner">
+        <div>
+          <h1>ポートフォリオ</h1>
+          <p class="hero-name">藤井 慎太朗 <span lang="en">Fujii Shintaro</span></p>
+        </div>
+        <div class="hero-visual">
+          <img src="images/look-face.jpg" alt="就職作品「ラビリサバイバル!!!」のキャラクター">
+        </div>
+      </div>
       <div class="hero-meta">
         <p>HAL大阪 昼間部2年制 ゲーム学科 1年</p>
         <p>志望職種：グラフィックスエンジニア</p>
@@ -52,7 +59,7 @@
       <h2 id="toc-title">目次</h2>
       <ol class="toc-list">
         <li><a href="#profile"><span class="num">01</span><span class="toc-name">自己紹介</span><span class="toc-desc">プロフィールと来歴</span></a></li>
-        <li><a href="#main-work"><span class="num">02</span><span class="toc-name">就職作品紹介</span><span class="toc-desc">概要・技術的なこだわり・課題と解決</span></a></li>
+        <li><a href="#main-work"><span class="num">02</span><span class="toc-name">就職作品紹介</span><span class="toc-desc">概要・ゲーム画面・技術的なこだわり・課題と解決</span></a></li>
         <li><a href="#past-works"><span class="num">03</span><span class="toc-name">過去作紹介</span><span class="toc-desc">概要・担当箇所・学んだこと</span></a></li>
       </ol>
     </div>
@@ -74,7 +81,6 @@
           </dl>
         </div>
         <div class="panel">
-          <p class="eyebrow">VISION</p>
           <p class="panel-lead">技術でキャラクターの魅力や世界の雰囲気をつくり、人々を感動させたい</p>
         </div>
       </div>
@@ -106,39 +112,102 @@
       <div class="wrap">
         <h3 class="h-large">ラビリサバイバル!!!</h3>
         <div class="cols cols-media">
-          <figure class="shot">
-            <span class="shot-hint">images/main-work.jpg を置くと、ここに表示されます</span>
-            <img src="images/main-work.jpg" alt="ラビリサバイバル!!! のゲーム画面" onerror="this.remove()">
-          </figure>
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/dzh4eYSOGQU" title="ラビリサバイバル!!! の作品紹介動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
           <dl class="spec">
             <div><dt>ジャンル</dt><dd>3Dサバイバルアクション</dd></div>
             <div><dt>制作期間</dt><dd>7ヶ月（2026年5月〜）</dd></div>
             <div><dt>制作人数</dt><dd>チーム2人（片方はモデラー）</dd></div>
             <div><dt>担当</dt><dd>プログラム全般</dd></div>
             <div><dt>開発環境</dt><dd>C++20 / DirectX 11</dd></div>
-            <div><dt>動画・URL</dt><dd>[動画・リポジトリのURL]</dd></div>
+            <div><dt>動画</dt><dd><a href="https://youtu.be/dzh4eYSOGQU" target="_blank" rel="noopener">YouTube で見る</a></dd></div>
           </dl>
+        </div>
+
+        <h3 class="h-large">ゲーム画面</h3>
+        <div class="gallery">
+          <a class="pic big" href="images/boss-1.jpg" target="_blank" rel="noopener">
+            <img src="images/boss-1.jpg" alt="大型ボスとの戦闘" loading="lazy">
+            <span class="cap">大型ボス</span>
+          </a>
+          <a class="pic" href="images/rain-day.jpg" target="_blank" rel="noopener">
+            <img src="images/rain-day.jpg" alt="昼の雨のフィールド" loading="lazy">
+            <span class="cap">雨（昼）</span>
+          </a>
+          <a class="pic" href="images/rain-dusk.jpg" target="_blank" rel="noopener">
+            <img src="images/rain-dusk.jpg" alt="夕方の雨のフィールド" loading="lazy">
+            <span class="cap">雨（夕方）</span>
+          </a>
+          <a class="pic" href="images/horde-1.jpg" target="_blank" rel="noopener">
+            <img src="images/horde-1.jpg" alt="大量の敵と戦うゲーム画面" loading="lazy">
+            <span class="cap">大量の敵</span>
+          </a>
+          <a class="pic" href="images/boss-2.jpg" target="_blank" rel="noopener">
+            <img src="images/boss-2.jpg" alt="大型ボスの攻撃" loading="lazy">
+            <span class="cap">大型ボス</span>
+          </a>
+          <a class="pic" href="images/glow-mist.jpg" target="_blank" rel="noopener">
+            <img src="images/glow-mist.jpg" alt="光る霧の表現" loading="lazy">
+            <span class="cap">光る霧</span>
+          </a>
+          <a class="pic" href="images/mist.jpg" target="_blank" rel="noopener">
+            <img src="images/mist.jpg" alt="霧の表現" loading="lazy">
+            <span class="cap">霧の表現</span>
+          </a>
         </div>
 
         <h3 class="h-large">技術的なこだわり</h3>
         <div class="cards two">
-          <article class="card">
-            <h4><span class="num">01</span>キャラクターのルック</h4>
-            <p class="k">実装した技術</p>
-            <p>[例：トゥーンシェーディング、輪郭線、リムライト、顔の影の調整]</p>
-            <p class="k">工夫した点</p>
-            <p>[目指したルックと、そのために工夫した点]</p>
-            <p class="k">結果</p>
-            <p>[見た目がどう良くなったか。比較画像があると伝わりやすい]</p>
+          <article class="card has-media">
+            <a class="pic flat" href="images/status.jpg" target="_blank" rel="noopener">
+              <img src="images/status.jpg" alt="ステータス画面のキャラクター" loading="lazy">
+              <span class="cap">ステータス画面</span>
+            </a>
+            <div class="card-body">
+              <div class="thumbs">
+                <a class="pic" href="images/look-face.jpg" target="_blank" rel="noopener">
+                  <img src="images/look-face.jpg" alt="キャラクターの顔のアップ" loading="lazy">
+                  <span class="cap">顔のアップ</span>
+                </a>
+                <a class="pic" href="images/wet.jpg" target="_blank" rel="noopener">
+                  <img src="images/wet.jpg" alt="雨に濡れたキャラクター" loading="lazy">
+                  <span class="cap">濡れ表現</span>
+                </a>
+              </div>
+              <h4><span class="num">01</span>キャラクターのルック</h4>
+              <p class="k">実装した技術</p>
+              <p>[例：トゥーンシェーディング、輪郭線、リムライト、顔の影の調整]</p>
+              <p class="k">工夫した点</p>
+              <p>[目指したルックと、そのために工夫した点]</p>
+              <p class="k">結果</p>
+              <p>[見た目がどう良くなったか。比較画像があると伝わりやすい]</p>
+            </div>
           </article>
-          <article class="card">
-            <h4><span class="num">02</span>グラフィックスの最適化</h4>
-            <p class="k">実装した技術</p>
-            <p>[例：カリング、インスタンシング、描画コールの削減、LOD]</p>
-            <p class="k">工夫した点</p>
-            <p>[どこが重いかをどう調べ、何を選んで対処したか]</p>
-            <p class="k">結果</p>
-            <p>[処理時間やフレームレートがどう変わったか。数値で書くと伝わりやすい]</p>
+          <article class="card has-media">
+            <a class="pic flat" href="images/horde-2.jpg" target="_blank" rel="noopener">
+              <img src="images/horde-2.jpg" alt="大量の敵が出ているゲーム画面" loading="lazy">
+              <span class="cap">大量の敵</span>
+            </a>
+            <div class="card-body">
+              <div class="thumbs">
+                <a class="pic" href="images/horde-close.jpg" target="_blank" rel="noopener">
+                  <img src="images/horde-close.jpg" alt="大量の敵の近景" loading="lazy">
+                  <span class="cap">大量の敵（近景）</span>
+                </a>
+                <a class="pic top" href="images/profiler.png" target="_blank" rel="noopener">
+                  <img src="images/profiler.png" alt="プロファイラの表示" loading="lazy">
+                  <span class="cap">プロファイラ</span>
+                </a>
+              </div>
+              <h4><span class="num">02</span>グラフィックスの最適化</h4>
+              <p class="k">実装した技術</p>
+              <p>[例：カリング、インスタンシング、描画コールの削減、LOD]</p>
+              <p class="k">工夫した点</p>
+              <p>[どこが重いかをどう調べ、何を選んで対処したか]</p>
+              <p class="k">結果</p>
+              <p>[処理時間やフレームレートがどう変わったか。数値で書くと伝わりやすい]</p>
+            </div>
           </article>
         </div>
 
@@ -162,40 +231,77 @@
   <section id="past-works" class="section">
     <div class="wrap">
       <h2>過去作紹介</h2>
-      <h3 class="h-large">[作品名]</h3>
-      <div class="cols cols-media">
-        <figure class="shot light">
-          <span class="shot-hint">images/past-work.jpg を置くと、ここに表示されます</span>
-          <img src="images/past-work.jpg" alt="過去作のゲーム画面" onerror="this.remove()">
-        </figure>
-        <dl class="spec">
-          <div><dt>ジャンル</dt><dd>[ジャンル]</dd></div>
-          <div><dt>制作時期</dt><dd>[制作時期と期間]</dd></div>
-          <div><dt>制作人数</dt><dd>[人数]</dd></div>
-          <div><dt>担当</dt><dd>[担当した箇所]</dd></div>
-          <div><dt>開発環境</dt><dd>[言語・エンジン・ライブラリ]</dd></div>
-          <div><dt>動画・URL</dt><dd>[動画・リポジトリのURL]</dd></div>
-        </dl>
-      </div>
 
-      <div class="notes">
-        <article class="note">
-          <h4>作品の概要</h4>
-          <p>[どんなゲームか。遊びの内容と、制作の目的やきっかけ]</p>
-        </article>
-        <article class="note">
-          <h4>担当した箇所</h4>
-          <p>[自分が実装した機能や仕組み。チーム制作の場合は役割分担も]</p>
-        </article>
-        <article class="note">
-          <h4>工夫した点</h4>
-          <p>[技術的に工夫した点や、苦労して解決したこと]</p>
-        </article>
-        <article class="note">
-          <h4>この作品で学んだこと</h4>
-          <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
-        </article>
-      </div>
+      <!-- 過去作 1 -->
+      <article class="work">
+        <h3 class="h-large"><span class="num">01</span>Soul of Wisteria2</h3>
+        <div class="cols cols-media">
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/Wwp0g2RJeKY" title="Soul of Wisteria2 の作品紹介動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <dl class="spec">
+            <div><dt>ジャンル</dt><dd>[ジャンル]</dd></div>
+            <div><dt>制作時期</dt><dd>[制作時期と期間]</dd></div>
+            <div><dt>制作人数</dt><dd>[人数]</dd></div>
+            <div><dt>担当</dt><dd>[担当した箇所]</dd></div>
+            <div><dt>開発環境</dt><dd>[言語・エンジン・ライブラリ]</dd></div>
+            <div><dt>動画</dt><dd><a href="https://www.youtube.com/watch?v=Wwp0g2RJeKY" target="_blank" rel="noopener">YouTube で見る</a></dd></div>
+          </dl>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <h4>作品の概要</h4>
+            <p>[どんなゲームか。遊びの内容と、制作の目的やきっかけ]</p>
+          </div>
+          <div class="note">
+            <h4>担当した箇所</h4>
+            <p>[自分が実装した機能や仕組み。チーム制作の場合は役割分担も]</p>
+          </div>
+          <div class="note">
+            <h4>工夫した点</h4>
+            <p>[技術的に工夫した点や、苦労して解決したこと]</p>
+          </div>
+          <div class="note">
+            <h4>この作品で学んだこと</h4>
+            <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 過去作 2（学習用） -->
+      <article class="work">
+        <h3 class="h-large"><span class="num">02</span>[作品名]<span class="tag">学習用</span></h3>
+        <div class="cols cols-media">
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/8oFL0k10zmY" title="学習用作品の紹介動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <dl class="spec">
+            <div><dt>内容</dt><dd>戦闘機の飛行挙動 / 海面シェーダー / 自作当たり判定のデバッグツール</dd></div>
+            <div><dt>制作時期</dt><dd>[制作時期と期間]</dd></div>
+            <div><dt>制作人数</dt><dd>[人数]</dd></div>
+            <div><dt>開発環境</dt><dd>[言語・エンジン・ライブラリ]</dd></div>
+            <div><dt>動画</dt><dd><a href="https://www.youtube.com/watch?v=8oFL0k10zmY" target="_blank" rel="noopener">YouTube で見る</a></dd></div>
+          </dl>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <h4>作品の概要</h4>
+            <p>[何を学ぶために作ったか。作ったものの内容]</p>
+          </div>
+          <div class="note">
+            <h4>実装した内容</h4>
+            <p>[実装した機能や仕組み]</p>
+          </div>
+          <div class="note">
+            <h4>工夫した点</h4>
+            <p>[技術的に工夫した点や、苦労して解決したこと]</p>
+          </div>
+          <div class="note">
+            <h4>この作品で学んだこと</h4>
+            <p>[身につけた技術や反省点と、それを就職作品にどう活かしたか]</p>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
