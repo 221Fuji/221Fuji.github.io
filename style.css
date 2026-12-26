@@ -317,6 +317,9 @@ a.video:hover .play, a.video:focus-visible .play { transform: scale(1.1); }
 .card p { color: var(--muted-dark); }
 .k { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent-text); margin-top: 20px; }
 .card .k { color: var(--accent-on-dark); }
+.card p:not(.k) + p:not(.k) { margin-top: 10px; }
+.card strong { color: var(--paper); font-weight: 700; }
+.card .fine { font-size: 13px; }
 
 /* 課題と解決 */
 .steps { display: grid; gap: 28px; }
@@ -324,6 +327,13 @@ a.video:hover .play, a.video:focus-visible .play { transform: scale(1.1); }
 .steps .num { width: 36px; height: 36px; }
 .steps h4 { font-size: 17px; font-weight: 700; line-height: 36px; }
 .steps p { color: var(--muted-dark); }
+.steps p + p { margin-top: 10px; }
+.steps strong { color: var(--paper); font-weight: 700; }
+.steps .fine { font-size: 13px; }
+.figs { display: grid; gap: 24px; align-content: start; }
+.fig a { display: block; overflow: hidden; border-radius: 12px; background: var(--ink-2); }
+.fig img { display: block; width: 100%; height: auto; }
+.fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--muted-dark); }
 
 /* 過去作 */
 .work + .work { margin-top: 88px; padding-top: 88px; border-top: 1px solid var(--line); }

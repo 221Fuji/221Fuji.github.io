@@ -168,22 +168,32 @@
             </a>
             <div class="card-body">
               <div class="thumbs">
-                <a class="pic" href="images/look-face.jpg" target="_blank" rel="noopener">
-                  <img src="images/look-face.jpg" alt="キャラクターの顔のアップ" loading="lazy">
-                  <span class="cap">顔のアップ</span>
+                <a class="pic" href="images/look-shade.jpg" target="_blank" rel="noopener">
+                  <img src="images/look-shade.jpg" alt="トゥーン調で描いたキャラクターの顔の陰影" loading="lazy">
+                  <span class="cap">顔の陰影</span>
                 </a>
-                <a class="pic" href="images/wet.jpg" target="_blank" rel="noopener">
-                  <img src="images/wet.jpg" alt="雨に濡れたキャラクター" loading="lazy">
+                <a class="pic" href="images/sdf-map.jpg" target="_blank" rel="noopener">
+                  <img src="images/sdf-map.jpg" alt="顔の影を決めるSDFマップ" loading="lazy">
+                  <span class="cap">顔のSDFマップ</span>
+                </a>
+                <a class="pic" href="images/look-wet.jpg" target="_blank" rel="noopener">
+                  <img src="images/look-wet.jpg" alt="雨に濡れて水滴が付いたキャラクター" loading="lazy">
                   <span class="cap">濡れ表現</span>
+                </a>
+                <a class="pic" href="images/jiggle-editor.jpg" target="_blank" rel="noopener">
+                  <img src="images/jiggle-editor.jpg" alt="髪と衣装の揺れを調整する自作エディタの画面" loading="lazy">
+                  <span class="cap">揺れの調整エディタ</span>
                 </a>
               </div>
               <h4><span class="num">01</span>キャラクターのルック</h4>
               <p class="k">実装した技術</p>
-              <p>[例：トゥーンシェーディング、輪郭線、リムライト、顔の影の調整]</p>
+              <p>アニメ調の専用トゥーンシェーダー、髪と衣装が揺れる物理、雨に濡れる表現を実装しました。</p>
               <p class="k">工夫した点</p>
-              <p>[目指したルックと、そのために工夫した点]</p>
+              <p>顔の影は、デザイナーが描いたSDFマップ（光の向きごとの影の境界を1枚にまとめた画像）で決めています。色は、時刻を縦軸に持つ2次元のランプテクスチャから引き、夜の肌の色まで絵で指定できるようにしました。</p>
+              <p>髪・耳・衣装の揺れは、Verlet積分による物理計算で出しています。揺れ方を調整する専用エディタも作り、髪79本の設定をまとめて行えるようにしました。</p>
+              <p>雨の中では、髪や服に水滴が付き、濡れた質感になります。</p>
               <p class="k">結果</p>
-              <p>[見た目がどう良くなったか。比較画像があると伝わりやすい]</p>
+              <p>昼・夜・雨のどの場面でも、顔の影がアニメの作画のように整って見えるようになりました。髪や衣装の揺れ方は、プログラマーを介さずにエディタで調整できます。</p>
             </div>
           </article>
           <article class="card has-media">
@@ -201,14 +211,25 @@
                   <img src="images/profiler.png" alt="プロファイラの表示" loading="lazy">
                   <span class="cap">プロファイラ</span>
                 </a>
+                <a class="pic" href="images/night-horde.jpg" target="_blank" rel="noopener">
+                  <img src="images/night-horde.jpg" alt="夜に敵100体と点光源117灯が出ているゲーム画面" loading="lazy">
+                  <span class="cap">夜・敵100体・点光源117灯</span>
+                </a>
+                <a class="pic" href="images/cluster-debug.jpg" target="_blank" rel="noopener">
+                  <img src="images/cluster-debug.jpg" alt="光源クラスタのデバッグ表示。箱ごとの光源の数を色で示している" loading="lazy">
+                  <span class="cap">光源クラスタ（青＝少ない　緑＝多い）</span>
+                </a>
               </div>
               <h4><span class="num">02</span>グラフィックスの最適化</h4>
               <p class="k">実装した技術</p>
-              <p>[例：カリング、インスタンシング、描画コールの削減、LOD]</p>
+              <p>CPUとGPUの時間を処理ごとに測る自作プロファイラ、敵のディファード描画、点光源のクラスタ、骨行列の転送の削減、水たまりの反射を描く範囲の絞り込みを実装しました。</p>
               <p class="k">工夫した点</p>
-              <p>[どこが重いかをどう調べ、何を選んで対処したか]</p>
+              <p>推測で直さず、まず計測して原因を特定しました。プロファイラは、CPUとGPUのどちらが足を引っ張っているかを表示します。ベンチマークでは、同じ起動の中で敵を0体から200体まで段階的に出し、対策の前後を同じ条件で比べました。</p>
+              <p>敵200体の場面では、GPU時間の約9割がトゥーン用シェーダーの計算だと分かりました。そこで、敵をG-bufferに書くディファード描画へ切り替えました。見た目は、同じフレームで新旧の両方を描いて画素ごとに比べ、変わっていないことを確かめています。</p>
+              <p>敵の目や弾は、周りを照らす点光源になります。夜に大群が来て光源が増えても重くならないよう、光源クラスタを実装しました。視錐台を3,456個の箱に分け、箱ごとに届く光源の一覧をコンピュートシェーダーで毎フレーム作ります。各画素は、自分が入る箱の光源だけを計算します。</p>
               <p class="k">結果</p>
-              <p>[処理時間やフレームレートがどう変わったか。数値で書くと伝わりやすい]</p>
+              <p><strong>晴れ・敵200体：GPU 25.6 → 8.1 ms</strong>（約3分の1）<br><strong>夜・敵40体・点光源40灯：光の計算 1.86 → 0.48 ms</strong>（クラスタの効果）<br><strong>雨・敵100体：GPU 17.1 → 10.9 ms</strong>（60fpsを維持）<br><strong>敵なしの通常時：約245 FPS</strong>（目標は最高画質で120 FPS以上）</p>
+              <p class="fine">計測環境：Core 7 240H / GeForce RTX 5050 Laptop / 1920×1080</p>
             </div>
           </article>
         </div>
@@ -216,14 +237,20 @@
         <h3 class="h-large">課題と解決</h3>
         <div class="cols cols-media reverse">
           <ol class="steps">
-            <li><span class="num">1</span><div><h4>課題</h4><p>[実装中にぶつかった技術的な課題。何が、なぜ難しかったか]</p></div></li>
-            <li><span class="num">2</span><div><h4>解決のアプローチ</h4><p>[調べたこと・試したこと・最終的に選んだ方法とその理由]</p></div></li>
-            <li><span class="num">3</span><div><h4>結果</h4><p>[見た目や処理速度がどう改善したか。数値や比較画像があると伝わりやすい]</p></div></li>
+            <li><span class="num">1</span><div><h4>課題：木の影の描画が重い</h4><p>影パスのGPU時間が3.51 msかかっていました。計測すると、その大半は葉のアルファテスト（テクスチャで葉の形に抜く処理）でした。葉は重なりが多く、同じ場所を何度も処理していました。</p><p>また、夕方は影が長く伸びます。画面の外にある木の影も画面の中へ入ってくるので、影を落とす木は、画面に映るかどうかでは選べませんでした。</p></div></li>
+            <li><span class="num">2</span><div><h4>解決のアプローチ</h4><p><strong>アルファテストの軽減：</strong>読み込み時に、葉を樹冠の中心からの距離で並べ替えます。外側の葉だけテクスチャを読んで抜き、内側の葉は不透明のまま先に描きます。</p><p><strong>影のカリング：</strong>木の境界球を光の向きへ地面まで伸ばしたカプセルを、影の体積として扱います。このカプセルが画面に触れる木だけを、影として描きます。遠くの木と岩はコンピュートシェーダーで判定し、近くの木はCPUで判定しています。</p></div></li>
+            <li><span class="num">3</span><div><h4>結果</h4><p><strong>アルファテストの軽減：影パス 3.51 → 1.20 ms</strong><br><strong>影のカリング：影パス 0.68〜0.69 → 0.52〜0.56 ms</strong></p><p class="fine">2つは別の時期・別の場面での計測です。</p></div></li>
           </ol>
-          <figure class="shot">
-            <span class="shot-hint">images/before-after.jpg を置くと、ここに表示されます</span>
-            <img src="images/before-after.jpg" alt="改善前と改善後の比較" onerror="this.remove()">
-          </figure>
+          <div class="figs">
+            <figure class="fig">
+              <a href="images/leaf-alpha.jpg" target="_blank" rel="noopener"><img src="images/leaf-alpha.jpg" alt="木の葉を外側と内側に色分けしたデバッグ表示" loading="lazy"></a>
+              <figcaption>デバッグ表示：緑＝外側の葉（テクスチャで抜く）　赤＝内側の葉（不透明）</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/shadow-capsule.png" target="_blank" rel="noopener"><img src="images/shadow-capsule.png" alt="影のカリングの模式図。影の体積が画面に触れる木だけを描く" loading="lazy"></a>
+              <figcaption>影のカリングの模式図（上から見た図）。画面の外の木でも、影が画面に入れば描く</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
